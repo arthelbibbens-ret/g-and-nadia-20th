@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>G &amp; Nadia — 20th Anniversary VIP Edition</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Playfair Display & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,700;0,900;1,500;1,700&display=swap" rel="stylesheet">
+    <!-- Canvas Confetti -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'Georgia', 'serif'],
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                    colors: {
+                        obsidian: '#0B0B0E',
+                        charcoal: '#15151C',
+                        gold: {
+                            light: '#F5E1A4',
+                            DEFAULT: '#D4AF37',
+                            dark: '#9E7B1C'
+                        },
+                        ivory: '#FAF8F5',
+                        magenta: '#C81D77'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #0B0B0E;
+            color: #FAF8F5;
+            overflow-x: hidden;
+        }
+
+        /* Editorial Gold Shimmer Text */
+        .gold-gradient-text {
+            background: linear-gradient(135deg, #F5E1A4 0%, #D4AF37 50%, #F5E1A4 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Subtle Gold Border Glow */
+        .gold-border {
+            border: 1px solid rgba(212, 175, 55, 0.35);
+            box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.8), 0 0 20px rgba(212, 175, 55, 0.08);
+        }
+
+        /* 3D Flip Card Styling */
+        .flip-card {
+            perspective: 1200px;
+        }
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.75s cubic-bezier(0.23, 1, 0.32, 1);
+            transform-style: preserve-3d;
+        }
+        .flip-card.flipped .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+        .flip-card-front, .flip-card-back {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            border-radius: 1rem;
+            overflow: hidden;
+        }
+        .flip-card-back {
+            transform: rotateY(180deg);
+        }
+
+        /* Animated Reel Pulse */
+        @keyframes discoGlow {
+            0%, 100% { box-shadow: 0 0 25px rgba(200, 29, 119, 0.35); }
+            50% { box-shadow: 0 0 40px rgba(212, 175, 55, 0.55); }
+        }
+        .disco-pulse {
+            animation: discoGlow 3.2s infinite ease-in-out;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0B0B0E;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #332B14;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #D4AF37;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-gold selection:text-obsidian">
+
+    <!-- Top Magazine Masthead Bar -->
+    <header class="sticky top-0 z-40 bg-obsidian/90 backdrop-blur-md border-b border-gold/20">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+                <span class="inline-block w-2.5 h-2.5 rounded-full bg-gold animate-pulse"></span>
+                <span class="font-serif tracking-widest uppercase text-xs sm:text-sm text-gold-light font-semibold">
+                    VIP Collector's Edition • 2006 – 2026
+                </span>
+            </div>
+            <div class="flex items-center gap-2 sm:gap-3">
+                <button onclick="launchChampagneConfetti()" class="px-3.5 py-1.5 rounded-full bg-gold/15 hover:bg-gold/25 border border-gold/50 text-gold-light text-xs font-medium transition flex items-center gap-1.5 cursor-pointer">
+                    <span>🥂</span>
+                    <span class="hidden sm:inline">Pop the Champagne</span>
+                    <span class="sm:hidden">Toast</span>
+                </button>
+                <a href="#gallery-section" class="px-3.5 py-1.5 rounded-full bg-gold text-obsidian hover:bg-gold-light text-xs font-semibold transition">
+                    Explore Memories
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO SECTION: Magazine Cover Spread -->
+    <section class="relative py-12 sm:py-20 px-4 sm:px-6 overflow-hidden">
+        <!-- Ambient Radial Glow -->
+        <div class="absolute inset-0 pointer-events-none flex items-center justify-center">
+            <div class="w-[540px] h-[540px] rounded-full bg-gold/10 blur-[130px]"></div>
+        </div>
+
+        <div class="max-w-6xl mx-auto relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+                
+                <!-- Left Column: Editorial Cover Headlines -->
+                <div class="lg:col-span-7 text-center lg:text-left space-y-6">
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-charcoal border border-gold/30 text-gold-light text-xs tracking-widest uppercase">
+                        <span>★</span> Twenty Years of Love, Glamour &amp; Adventure
+                    </div>
+
+                    <h1 class="font-serif text-5xl sm:text-6xl lg:text-7xl font-black tracking-tight leading-[1.05]">
+                        <span class="block text-ivory">G &amp; NADIA</span>
+                        <span class="block gold-gradient-text italic font-bold text-3xl sm:text-5xl mt-2">
+                            The 20th Anniversary Issue
+                        </span>
+                    </h1>
+
+                    <p class="text-ivory/80 text-base sm:text-lg max-w-xl mx-auto lg:mx-0 leading-relaxed font-light">
+                        From red-carpet sophistication and late-night karaoke duets to skydiving at 14,000 feet—celebrating two decades of an iconic partnership.
+                    </p>
+
+                    <!-- Signature Tribute Pill -->
+                    <div class="p-5 rounded-2xl bg-charcoal/90 gold-border max-w-xl mx-auto lg:mx-0 text-left">
+                        <p class="font-serif italic text-gold-light text-base sm:text-lg leading-relaxed">
+                            “Here’s to twenty unforgettable years of laughter, style, and unstoppable chemistry—and to the next twenty adventures together!”
+                        </p>
+                        <div class="mt-3 pt-3 border-t border-gold/15 flex items-center justify-between text-xs uppercase tracking-widest text-ivory/60">
+                            <span>Dedicated With Love</span>
+                            <span class="text-gold font-semibold">— The Bibbens Family</span>
+                        </div>
+                    </div>
+
+                    <!-- Quick Jump Pills -->
+                    <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3 pt-2">
+                        <a href="#motion-reels" class="px-5 py-3 rounded-xl bg-charcoal hover:bg-charcoal/70 border border-gold/40 text-ivory text-sm font-medium transition flex items-center gap-2">
+                            <span>🎬</span> Watch 2 Animated Reels
+                        </a>
+                        <a href="#gallery-section" class="px-5 py-3 rounded-xl bg-gold hover:bg-gold-light text-obsidian text-sm font-bold transition flex items-center gap-2 shadow-lg shadow-gold/20">
+                            <span>📸</span> Browse All 11 Moments
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Right Column: Cover Portrait Frame + Custom 20th Crest Badge -->
+                <div class="lg:col-span-5 flex justify-center">
+                    <div class="relative w-full max-w-sm">
+                        <!-- Main Cover Card -->
+                        <div class="rounded-2xl overflow-hidden gold-border bg-charcoal relative group aspect-[3/4]">
+                            <img 
+                                src="20261130_190736-IMG_STYLE.jpg" 
+                                alt="G & Nadia Red Carpet Anniversary Portrait" 
+                                onerror="this.style.display='none'; document.getElementById('hero-svg-fallback').classList.remove('hidden');"
+                                class="w-full h-full object-cover object-top transition duration-700 group-hover:scale-105"
+                            >
+                            <!-- Stylized Art Deco SVG Fallback Portrait when local JPGs are not attached -->
+                            <div id="hero-svg-fallback" class="hidden w-full h-full bg-gradient-to-b from-[#231910] via-[#15151C] to-[#0B0B0E] flex flex-col items-center justify-between p-6 text-center relative">
+                                <div class="w-full flex justify-between items-center text-[10px] tracking-[0.25em] text-gold/80 uppercase border-b border-gold/20 pb-2">
+                                    <span>VOGUE EDITION</span>
+                                    <span>EST. 2006</span>
+                                </div>
+                                <svg viewBox="0 0 240 240" class="w-48 h-48 my-auto drop-shadow-[0_10px_25px_rgba(212,175,55,0.25)]">
+                                    <defs>
+                                        <linearGradient id="crestGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                            <stop offset="0%" stop-color="#F5E1A4"/>
+                                            <stop offset="50%" stop-color="#D4AF37"/>
+                                            <stop offset="100%" stop-color="#9E7B1C"/>
+                                        </linearGradient>
+                                    </defs>
+                                    <circle cx="120" cy="120" r="106" fill="none" stroke="url(#crestGrad)" stroke-width="2.5" stroke-dasharray="6 4"/>
+                                    <circle cx="120" cy="120" r="94" fill="#0B0B0E" stroke="url(#crestGrad)" stroke-width="3"/>
+                                    <text x="120" y="76" text-anchor="middle" fill="#FAF8F5" font-family="Playfair Display, serif" font-style="italic" font-size="22">Happy</text>
+                                    <text x="120" y="138" text-anchor="middle" fill="url(#crestGrad)" font-family="Playfair Display, serif" font-weight="900" font-size="68">20th</text>
+                                    <text x="120" y="168" text-anchor="middle" fill="#FAF8F5" font-family="Inter, sans-serif" letter-spacing="4" font-size="11" font-weight="600">ANNIVERSARY</text>
+                                    <path d="M120 185 C115 178, 105 180, 108 189 C111 195, 120 201, 120 201 C120 201, 129 195, 132 189 C135 180, 125 178, 120 185 Z" fill="url(#crestGrad)"/>
+                                </svg>
+                                <div class="w-full pt-2 border-t border-gold/20">
+                                    <p class="font-serif text-xl font-bold text-gold-light">G &amp; Nadia</p>
+                                    <p class="text-[11px] text-ivory/60 uppercase tracking-widest">Red Carpet Gala Cover</p>
+                                </div>
+                            </div>
+
+                            <!-- Magazine Overlay Header -->
+                            <div class="absolute inset-x-0 top-0 p-5 bg-gradient-to-b from-obsidian/85 via-obsidian/30 to-transparent pointer-events-none">
+                                <p class="font-serif text-3xl sm:text-4xl font-black tracking-widest text-center text-gold-light drop-shadow">
+                                    ICONIC • XX
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Floating Collector's Crest Sticker -->
+                        <div class="absolute -bottom-6 -right-3 sm:-right-6 w-28 h-28 sm:w-32 sm:h-32 rounded-full bg-obsidian p-1.5 gold-border shadow-2xl transform rotate-6 hover:rotate-0 transition duration-300 cursor-pointer" onclick="openLightbox('IMG_20261203_160601.jpg', 'The Official 20th Crest', 'Custom black-and-gold collector emblem commemorating 20 years of G & Nadia.', '✨')">
+                            <img 
+                                src="IMG_20261203_160601.jpg" 
+                                alt="Happy 20th Anniversary Crest" 
+                                onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+                                class="w-full h-full object-contain rounded-full"
+                            >
+                            <div class="hidden w-full h-full rounded-full bg-gradient-to-br from-charcoal to-obsidian border border-gold/50 flex flex-col items-center justify-center text-center p-1">
+                                <span class="text-[9px] italic font-serif text-ivory">Happy</span>
+                                <span class="font-serif font-black text-xl leading-none gold-gradient-text">20th</span>
+                                <span class="text-[7px] tracking-widest uppercase text-gold-light mt-0.5">Anniversary</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 2: ANIMATED MOTION REELS (2 Clips) -->
+    <section id="motion-reels" class="py-14 px-4 sm:px-6 bg-charcoal/50 border-y border-gold/15">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center max-w-2xl mx-auto mb-10">
+                <span class="text-xs uppercase tracking-[0.25em] text-gold font-semibold">Motion Featurettes</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold mt-2 text-ivory">
+                    The Anniversary Animated Reels
+                </h2>
+                <p class="text-ivory/70 text-sm sm:text-base mt-2">
+                    Two custom celebratory animations capturing G &amp; Nadia’s signature energy—from disco dance floor magic to a golden confetti shower.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+                
+                <!-- Video Reel 1 -->
+                <div class="rounded-2xl bg-obsidian p-4 sm:p-5 gold-border flex flex-col disco-pulse">
+                    <div class="relative rounded-xl overflow-hidden aspect-[9/16] max-h-[480px] mx-auto w-full bg-gradient-to-br from-[#2B0924] via-[#15151C] to-[#1F1707] group">
+                        <video 
+                            id="reel-video-1"
+                            class="w-full h-full object-cover cursor-pointer"
+                            loop 
+                            muted 
+                            playsinline
+                            onclick="toggleVideo('reel-video-1', 'btn-reel-1')"
+                        >
+                            <source src="_storage_emulated_0_DCIM_Google Photos_20261203_161336-VIDEO_GEN.mp4" type="video/mp4">
+                            <source src="20261203_161336-VIDEO_GEN.mp4" type="video/mp4">
+                        </video>
+
+                        <!-- Interactive Visual Stage Card (Always visible behind/when local MP4 isn't attached) -->
+                        <div id="fallback-reel-1" class="hidden absolute inset-0 flex flex-col items-center justify-between p-6 text-center bg-gradient-to-b from-magenta/25 via-obsidian/80 to-obsidian">
+                            <div class="mt-10 w-24 h-24 rounded-full bg-magenta/20 border border-magenta/50 flex items-center justify-center text-4xl shadow-lg">
+                                🪩
+                            </div>
+                            <div class="space-y-2 my-auto">
+                                <span class="px-3 py-1 rounded-full bg-magenta/25 border border-magenta/50 text-gold-light text-[10px] uppercase tracking-widest font-semibold">
+                                    Animated Clip #1
+                                </span>
+                                <h4 class="font-serif text-2xl font-bold text-ivory">Disco Glam Transformation</h4>
+                                <p class="text-xs text-ivory/75 max-w-xs mx-auto leading-relaxed">
+                                    Custom magenta tuxedo &amp; floral evening dress celebration burst with spotlight sparkles.
+                                </p>
+                            </div>
+                            <div class="w-full p-3 rounded-xl bg-charcoal/90 border border-gold/25 text-[11px] text-ivory/70">
+                                Keep <span class="text-gold font-mono">20261203_161336-VIDEO_GEN.mp4</span> in the same folder when hosting to auto-play the MP4 clip.
+                            </div>
+                        </div>
+
+                        <!-- Top Live Badge -->
+                        <div class="absolute top-3 left-3 px-3 py-1 rounded-full bg-obsidian/85 backdrop-blur-sm border border-magenta/60 flex items-center gap-1.5 z-20">
+                            <span class="w-2 h-2 rounded-full bg-magenta animate-ping"></span>
+                            <span class="text-[10px] uppercase tracking-widest text-ivory font-semibold">Reel 01 • Disco Glam</span>
+                        </div>
+
+                        <!-- Play/Pause Control Pill -->
+                        <button 
+                            id="btn-reel-1"
+                            onclick="toggleVideo('reel-video-1', 'btn-reel-1')"
+                            class="absolute bottom-3 right-3 px-3 py-1.5 rounded-full bg-obsidian/85 hover:bg-obsidian border border-gold/50 text-gold-light text-xs font-medium backdrop-blur-sm transition z-20 cursor-pointer"
+                        >
+                            ❚❚ Pause
+                        </button>
+                    </div>
+                    <div class="pt-4 px-1 text-center">
+                        <h3 class="font-serif text-xl font-bold text-gold-light">Twenty Years &amp; Still Stealing the Spotlight</h3>
+                        <p class="text-xs sm:text-sm text-ivory/70 mt-1">
+                            From black-tie elegance to custom magenta disco vibes—nobody owns the dance floor quite like G &amp; Nadia.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Video Reel 2 -->
+                <div class="rounded-2xl bg-obsidian p-4 sm:p-5 gold-border flex flex-col">
+                    <div class="relative rounded-xl overflow-hidden aspect-[9/16] max-h-[480px] mx-auto w-full bg-gradient-to-br from-[#29200A] via-[#15151C] to-[#0B0B0E] group">
+                        <video 
+                            id="reel-video-2"
+                            class="w-full h-full object-cover cursor-pointer"
+                            loop 
+                            muted 
+                            playsinline
+                            onclick="toggleVideo('reel-video-2', 'btn-reel-2')"
+                        >
+                            <source src="_storage_emulated_0_DCIM_Google Photos_20261203_161240-VIDEO_GEN.mp4" type="video/mp4">
+                            <source src="20261203_161240-VIDEO_GEN.mp4" type="video/mp4">
+                        </video>
+
+                        <!-- Interactive Visual Stage Card -->
+                        <div id="fallback-reel-2" class="hidden absolute inset-0 flex flex-col items-center justify-between p-6 text-center bg-gradient-to-b from-gold/20 via-obsidian/80 to-obsidian">
+                            <div class="mt-10 w-24 h-24 rounded-full bg-gold/20 border border-gold/50 flex items-center justify-center text-4xl shadow-lg">
+                                🎊
+                            </div>
+                            <div class="space-y-2 my-auto">
+                                <span class="px-3 py-1 rounded-full bg-gold/20 border border-gold/50 text-gold-light text-[10px] uppercase tracking-widest font-semibold">
+                                    Animated Clip #2
+                                </span>
+                                <h4 class="font-serif text-2xl font-bold text-ivory">Monochrome &amp; Confetti Shower</h4>
+                                <p class="text-xs text-ivory/75 max-w-xs mx-auto leading-relaxed">
+                                    Timeless black-and-white portrait erupting into a vibrant cascade of anniversary confetti.
+                                </p>
+                            </div>
+                            <div class="w-full p-3 rounded-xl bg-charcoal/90 border border-gold/25 text-[11px] text-ivory/70">
+                                Keep <span class="text-gold font-mono">20261203_161240-VIDEO_GEN.mp4</span> in the same folder when hosting to auto-play the MP4 clip.
+                            </div>
+                        </div>
+
+                        <!-- Top Live Badge -->
+                        <div class="absolute top-3 left-3 px-3 py-1 rounded-full bg-obsidian/85 backdrop-blur-sm border border-gold/60 flex items-center gap-1.5 z-20">
+                            <span class="w-2 h-2 rounded-full bg-gold animate-pulse"></span>
+                            <span class="text-[10px] uppercase tracking-widest text-gold-light font-semibold">Reel 02 • Confetti Shower</span>
+                        </div>
+
+                        <!-- Play/Pause Control Pill -->
+                        <button 
+                            id="btn-reel-2"
+                            onclick="toggleVideo('reel-video-2', 'btn-reel-2')"
+                            class="absolute bottom-3 right-3 px-3 py-1.5 rounded-full bg-obsidian/85 hover:bg-obsidian border border-gold/50 text-gold-light text-xs font-medium backdrop-blur-sm transition z-20 cursor-pointer"
+                        >
+                            ❚❚ Pause
+                        </button>
+                    </div>
+                    <div class="pt-4 px-1 text-center">
+                        <h3 class="font-serif text-xl font-bold text-gold-light">Pure Joy in Full Technicolor</h3>
+                        <p class="text-xs sm:text-sm text-ivory/70 mt-1">
+                            When classic black-and-white style meets a celebratory explosion of confetti and pure happiness.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 3: INTERACTIVE 11-PHOTO SCRAPBOOK GALLERY -->
+    <section id="gallery-section" class="py-16 px-4 sm:px-6">
+        <div class="max-w-6xl mx-auto">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+                <div>
+                    <span class="text-xs uppercase tracking-[0.25em] text-gold font-semibold">Interactive Photo Spread</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold mt-2 text-ivory">
+                        11 Iconic Moments of G &amp; Nadia
+                    </h2>
+                    <p class="text-ivory/70 text-sm mt-1">
+                        Tap any card to flip it over for the story behind the shot, or open Full View.
+                    </p>
+                </div>
+
+                <!-- Category Filter Buttons -->
+                <div class="flex flex-wrap gap-2" id="filter-buttons">
+                    <button onclick="filterGallery('all')" data-filter="all" class="filter-btn active px-4 py-2 rounded-full text-xs font-semibold bg-gold text-obsidian transition cursor-pointer">
+                        All Moments (11)
+                    </button>
+                    <button onclick="filterGallery('editorial')" data-filter="editorial" class="filter-btn px-4 py-2 rounded-full text-xs font-semibold bg-charcoal text-ivory/80 hover:text-ivory border border-gold/25 transition cursor-pointer">
+                        Editorial &amp; Glam
+                    </button>
+                    <button onclick="filterGallery('party')" data-filter="party" class="filter-btn px-4 py-2 rounded-full text-xs font-semibold bg-charcoal text-ivory/80 hover:text-ivory border border-gold/25 transition cursor-pointer">
+                        After-Party &amp; Adventure
+                    </button>
+                    <button onclick="filterGallery('keepsake')" data-filter="keepsake" class="filter-btn px-4 py-2 rounded-full text-xs font-semibold bg-charcoal text-ivory/80 hover:text-ivory border border-gold/25 transition cursor-pointer">
+                        Collector's Editions
+                    </button>
+                </div>
+            </div>
+
+            <!-- Gallery Grid -->
+            <div id="photo-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+                <!-- Cards injected dynamically by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 4: 20TH ANNIVERSARY SUPERLATIVES -->
+    <section class="py-16 px-4 sm:px-6 bg-charcoal/60 border-t border-gold/15">
+        <div class="max-w-5xl mx-auto">
+            <div class="text-center mb-12">
+                <span class="text-xs uppercase tracking-[0.25em] text-gold font-semibold">The Official Awards</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold mt-2 text-ivory">
+                    20th Anniversary Superlatives
+                </h2>
+                <p class="text-ivory/70 text-sm mt-2">Tap an award card to celebrate their winning streak</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                <div onclick="launchChampagneConfetti()" class="p-6 rounded-2xl bg-obsidian gold-border hover:-translate-y-1 transition cursor-pointer text-center space-y-3">
+                    <div class="w-12 h-12 rounded-full bg-gold/15 border border-gold/40 flex items-center justify-center mx-auto text-2xl">
+                        🕶️
+                    </div>
+                    <h3 class="font-serif text-lg font-bold text-gold-light">Best Paparazzi Walk</h3>
+                    <p class="text-xs text-ivory/70 leading-relaxed">
+                        All-black monochrome trench coats &amp; synchronized “no photos please” hand shields. Effortless A-list energy.
+                    </p>
+                </div>
+
+                <div onclick="launchChampagneConfetti()" class="p-6 rounded-2xl bg-obsidian gold-border hover:-translate-y-1 transition cursor-pointer text-center space-y-3">
+                    <div class="w-12 h-12 rounded-full bg-gold/15 border border-gold/40 flex items-center justify-center mx-auto text-2xl">
+                        🎤
+                    </div>
+                    <h3 class="font-serif text-lg font-bold text-gold-light">Headliner Duet of the Year</h3>
+                    <p class="text-xs text-ivory/70 leading-relaxed">
+                        Sequins, disco balls, and hitting every high note like it’s a sold-out Vegas residency.
+                    </p>
+                </div>
+
+                <div onclick="launchChampagneConfetti()" class="p-6 rounded-2xl bg-obsidian gold-border hover:-translate-y-1 transition cursor-pointer text-center space-y-3">
+                    <div class="w-12 h-12 rounded-full bg-gold/15 border border-gold/40 flex items-center justify-center mx-auto text-2xl">
+                        🪂
+                    </div>
+                    <h3 class="font-serif text-lg font-bold text-gold-light">Most Fearless Co-Pilots</h3>
+                    <p class="text-xs text-ivory/70 leading-relaxed">
+                        Because after 20 years of marriage, jumping out of an airplane together is just another Friday date.
+                    </p>
+                </div>
+
+                <div onclick="launchChampagneConfetti()" class="p-6 rounded-2xl bg-obsidian gold-border hover:-translate-y-1 transition cursor-pointer text-center space-y-3">
+                    <div class="w-12 h-12 rounded-full bg-gold/15 border border-gold/40 flex items-center justify-center mx-auto text-2xl">
+                        🧸
+                    </div>
+                    <h3 class="font-serif text-lg font-bold text-gold-light">Cutest Arcade Prize</h3>
+                    <p class="text-xs text-ivory/70 leading-relaxed">
+                        Even as miniature plushies in a claw machine, they refuse to let go of each other.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER / CLOSING TOAST -->
+    <footer class="py-16 px-4 sm:px-6 text-center border-t border-gold/20 relative overflow-hidden">
+        <div class="max-w-2xl mx-auto space-y-6 relative z-10">
+            <div class="inline-block px-4 py-1 rounded-full bg-gold/10 border border-gold/30 text-gold text-xs uppercase tracking-widest">
+                Cheers to 20 Years
+            </div>
+            <h2 class="font-serif text-3xl sm:text-5xl font-bold text-ivory">
+                Happy 20th Anniversary, <span class="gold-gradient-text">G &amp; Nadia!</span>
+            </h2>
+            <p class="text-ivory/75 text-sm sm:text-base leading-relaxed">
+                May your next twenty years be filled with just as much glamour, laughter, spontaneous adventures, and unforgettable nights.
+            </p>
+            <p class="font-serif italic text-xl text-gold-light pt-2">
+                With love always, <br>
+                <span class="not-italic font-bold tracking-wide text-ivory">The Bibbens Family</span>
+            </p>
+
+            <div class="pt-4 flex flex-col sm:flex-row items-center justify-center gap-4">
+                <button onclick="incrementCheers()" class="px-6 py-3.5 rounded-full bg-gold hover:bg-gold-light text-obsidian font-bold text-sm transition shadow-lg shadow-gold/25 flex items-center gap-2 cursor-pointer">
+                    <span>🥂</span>
+                    <span>Raise a Glass (<span id="cheers-count">20</span> Cheers)</span>
+                </button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- FULLSCREEN LIGHTBOX MODAL -->
+    <div id="lightbox-modal" class="fixed inset-0 z-50 hidden bg-obsidian/95 backdrop-blur-lg flex items-center justify-center p-4" onclick="closeLightbox(event)">
+        <div class="relative max-w-3xl w-full bg-charcoal rounded-2xl gold-border overflow-hidden shadow-2xl" onclick="event.stopPropagation()">
+            <button onclick="closeLightbox()" class="absolute top-3 right-3 z-10 w-10 h-10 rounded-full bg-obsidian/80 hover:bg-obsidian text-ivory border border-gold/40 flex items-center justify-center text-lg transition cursor-pointer">
+                ✕
+            </button>
+            <div class="grid grid-cols-1 md:grid-cols-12">
+                <div class="md:col-span-7 bg-black flex items-center justify-center max-h-[75vh] min-h-[300px]">
+                    <img id="lightbox-img" src="" alt="Anniversary Memory" onerror="this.style.display='none'; document.getElementById('lightbox-fallback').classList.remove('hidden');" class="w-full h-full max-h-[75vh] object-contain">
+                    <div id="lightbox-fallback" class="hidden p-10 text-center space-y-3">
+                        <span id="lightbox-emoji" class="text-6xl block">✨</span>
+                        <p class="text-xs text-ivory/60 max-w-xs">Keep this photo file in the same folder as <code class="text-gold">index.html</code> to display the full-res image.</p>
+                    </div>
+                </div>
+                <div class="md:col-span-5 p-6 sm:p-8 flex flex-col justify-between space-y-6">
+                    <div>
+                        <span class="text-[11px] uppercase tracking-widest text-gold font-semibold">VIP Keepsake Archive</span>
+                        <h3 id="lightbox-title" class="font-serif text-2xl font-bold text-ivory mt-2"></h3>
+                        <p id="lightbox-caption" class="text-sm text-ivory/80 mt-3 leading-relaxed"></p>
+                    </div>
+                    <div class="pt-4 border-t border-gold/15 flex items-center justify-between text-xs text-ivory/60">
+                        <span>G &amp; Nadia • 20 Years</span>
+                        <span class="text-gold-light font-medium">The Bibbens Family</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Complete curated dataset of all 11 photos
+        const galleryItems = [
+            {
+                id: 1,
+                file: '20261130_190736-IMG_STYLE.jpg',
+                category: 'editorial',
+                tag: 'Red Carpet Gala',
+                emoji: '✨',
+                gradient: 'from-amber-900/50 via-charcoal to-obsidian',
+                title: 'Golden Hour on the Red Carpet',
+                caption: 'Serving pure Hollywood royalty in tailored black-tie and gold floral brocade—twenty years never looked this effortless.'
+            },
+            {
+                id: 2,
+                file: '20261130_181504-IMG_STYLE.jpg',
+                category: 'editorial',
+                tag: 'Late Night Street Style',
+                emoji: '🕶️',
+                gradient: 'from-slate-800/70 via-charcoal to-obsidian',
+                title: 'No Paparazzi, Please!',
+                caption: 'Stepping out into the city night in sleek all-black coats with synchronized A-list mystery.'
+            },
+            {
+                id: 3,
+                file: '20261130_190708-IMG_STYLE.jpg',
+                category: 'party',
+                tag: 'Karaoke Headliners',
+                emoji: '🎤',
+                gradient: 'from-pink-900/50 via-charcoal to-obsidian',
+                title: 'Encore! The Midnight Duet',
+                caption: 'Red sequins, gold shimmer, and belting out the classics under the disco ball like nobody’s watching.'
+            },
+            {
+                id: 4,
+                file: '20261130_190523-IMG_STYLE.jpg',
+                category: 'party',
+                tag: 'Sky-High Adventure',
+                emoji: '🪂',
+                gradient: 'from-sky-900/50 via-charcoal to-obsidian',
+                title: '14,000 Feet of Pure Trust',
+                caption: 'After 20 years together, taking the leap—literally—with ear-to-ear smiles above the clouds.'
+            },
+            {
+                id: 5,
+                file: '20261130_190800-IMG_STYLE.jpg',
+                category: 'editorial',
+                tag: 'Timeless Monochrome',
+                emoji: '🖤',
+                gradient: 'from-zinc-800/80 via-charcoal to-obsidian',
+                title: 'Classic Black & White',
+                caption: 'A museum-worthy studio portrait capturing quiet strength, poise, and two decades of partnership.'
+            },
+            {
+                id: 6,
+                file: '20261130_190938-IMG_STYLE.jpg',
+                category: 'party',
+                tag: 'After-Party Collage',
+                emoji: '🎉',
+                gradient: 'from-purple-900/50 via-charcoal to-obsidian',
+                title: 'Neon Glasses & Confetti Drops',
+                caption: 'Four snapshots of pure celebration—from LED party shades to dancing until the speakers cooled down.'
+            },
+            {
+                id: 7,
+                file: '20261130_190604-IMG_STYLE.jpg',
+                category: 'editorial',
+                tag: 'Architectural Couture',
+                emoji: '🏛️',
+                gradient: 'from-stone-800/70 via-charcoal to-obsidian',
+                title: 'Sculpted in Bronze & Black',
+                caption: 'High-fashion editorial energy against brutalist concrete—every detail sharp, bold, and iconic.'
+            },
+            {
+                id: 8,
+                file: '20261130_181444-IMG_STYLE.jpg',
+                category: 'editorial',
+                tag: 'Olive Couture',
+                emoji: '🌿',
+                gradient: 'from-emerald-950/70 via-charcoal to-obsidian',
+                title: 'Gallery-Ready Elegance',
+                caption: 'Radiant smiles and botanical couture—proof that their chemistry only grows stronger every year.'
+            },
+            {
+                id: 9,
+                file: '20261130_190620-IMG_STYLE.jpg',
+                category: 'keepsake',
+                tag: 'Arcade Edition',
+                emoji: '🧸',
+                gradient: 'from-fuchsia-950/60 via-charcoal to-obsidian',
+                title: 'The Grand Prize in the Claw Machine',
+                caption: 'Even turned into stitched felt plushies, G & Nadia are the ultimate winning catch.'
+            },
+            {
+                id: 10,
+                file: '20261130_190644-IMG_STYLE.jpg',
+                category: 'keepsake',
+                tag: 'Watercolor Keepsake',
+                emoji: '🎨',
+                gradient: 'from-amber-950/50 via-charcoal to-obsidian',
+                title: 'Painted in Gold & Botanicals',
+                caption: 'A custom watercolor portrait framed in celebratory greenery for twenty wonderful years.'
+            },
+            {
+                id: 11,
+                file: 'IMG_20261203_160601.jpg',
+                category: 'keepsake',
+                tag: 'Official 20th Crest',
+                emoji: '👑',
+                gradient: 'from-yellow-900/50 via-charcoal to-obsidian',
+                title: 'The 20th Anniversary Collector Emblem',
+                caption: 'The official black-and-gold commemorative stamp honoring G & Nadia’s milestone year.'
+            }
+        ];
+
+        // Render Gallery Cards
+        function renderGallery(filter = 'all') {
+            const grid = document.getElementById('photo-grid');
+            if (!grid) return;
+            grid.innerHTML = '';
+
+            const filtered = filter === 'all'
+                ? galleryItems
+                : galleryItems.filter(item => item.category === filter);
+
+            filtered.forEach((item, index) => {
+                const card = document.createElement('div');
+                card.className = 'flip-card h-[440px] cursor-pointer group';
+                card.onclick = () => card.classList.toggle('flipped');
+
+                card.innerHTML = `
+                    <div class="flip-card-inner">
+                        <!-- FRONT OF CARD -->
+                        <div class="flip-card-front gold-border bg-charcoal relative">
+                            <img 
+                                src="${item.file}" 
+                                alt="${item.title}" 
+                                onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+                                class="w-full h-full object-cover object-top transition duration-700 group-hover:scale-105"
+                            >
+                            <!-- Stylized Collector Card Fallback when local JPGs are not attached -->
+                            <div class="hidden w-full h-full bg-gradient-to-br ${item.gradient} p-6 flex flex-col items-center justify-center text-center">
+                                <div class="w-20 h-20 rounded-2xl bg-obsidian/70 border border-gold/40 flex items-center justify-center text-4xl mb-4 shadow-lg">
+                                    ${item.emoji}
+                                </div>
+                                <span class="text-[10px] uppercase tracking-widest text-gold-light font-semibold mb-1">${item.tag}</span>
+                                <h4 class="font-serif text-xl font-bold text-ivory max-w-[220px]">${item.title}</h4>
+                                <p class="text-[11px] text-ivory/50 mt-3 font-mono">${item.file}</p>
+                            </div>
+
+                            <div class="absolute inset-x-0 bottom-0 p-5 bg-gradient-to-t from-obsidian via-obsidian/80 to-transparent pointer-events-none">
+                                <div class="flex items-center justify-between gap-2">
+                                    <span class="px-2.5 py-0.5 rounded-full bg-gold/20 border border-gold/40 text-gold-light text-[10px] uppercase tracking-wider font-semibold">
+                                        ${item.tag}
+                                    </span>
+                                    <span class="text-[11px] text-ivory/75 bg-obsidian/75 px-2.5 py-0.5 rounded-full border border-white/10">
+                                        Tap to Flip ↻
+                                    </span>
+                                </div>
+                                <h3 class="font-serif text-lg font-bold text-ivory mt-2 leading-snug">
+                                    ${item.title}
+                                </h3>
+                            </div>
+                        </div>
+
+                        <!-- BACK OF CARD -->
+                        <div class="flip-card-back gold-border bg-gradient-to-br from-charcoal via-obsidian to-charcoal p-6 sm:p-7 flex flex-col justify-between text-center">
+                            <div class="flex items-center justify-between text-xs text-gold/80 border-b border-gold/20 pb-3">
+                                <span>NO. ${String(index + 1).padStart(2, '0')}</span>
+                                <span class="uppercase tracking-widest">${item.tag}</span>
+                            </div>
+
+                            <div class="space-y-3 my-auto">
+                                <div class="text-3xl">${item.emoji}</div>
+                                <h3 class="font-serif text-2xl font-bold text-gold-light">
+                                    ${item.title}
+                                </h3>
+                                <p class="text-sm text-ivory/85 leading-relaxed">
+                                    ${item.caption}
+                                </p>
+                            </div>
+
+                            <div class="pt-4 border-t border-gold/20 flex items-center justify-center gap-3">
+                                <button 
+                                    onclick="event.stopPropagation(); openLightbox('${item.file}', '${item.title.replace(/'/g, "\\'")}', '${item.caption.replace(/'/g, "\\'")}', '${item.emoji}')"
+                                    class="px-4 py-2 rounded-full bg-gold hover:bg-gold-light text-obsidian text-xs font-bold transition cursor-pointer"
+                                >
+                                    🔍 Full View
+                                </button>
+                                <span class="text-xs text-ivory/60">Tap to Flip Back</span>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        // Filter Handler
+        function filterGallery(category) {
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                if (btn.dataset.filter === category) {
+                    btn.className = 'filter-btn active px-4 py-2 rounded-full text-xs font-semibold bg-gold text-obsidian transition cursor-pointer';
+                } else {
+                    btn.className = 'filter-btn px-4 py-2 rounded-full text-xs font-semibold bg-charcoal text-ivory/80 hover:text-ivory border border-gold/25 transition cursor-pointer';
+                }
+            });
+            renderGallery(category);
+        }
+
+        // Safe Video Play/Pause Toggle
+        function toggleVideo(videoId, btnId) {
+            const vid = document.getElementById(videoId);
+            const btn = document.getElementById(btnId);
+            if (!vid) return;
+
+            if (vid.paused) {
+                const playPromise = vid.play();
+                if (playPromise !== undefined) {
+                    playPromise
+                        .then(() => {
+                            if (btn) btn.innerHTML = '❚❚ Pause';
+                        })
+                        .catch(() => {
+                            if (btn) btn.classList.add('hidden');
+                        });
+                }
+            } else {
+                vid.pause();
+                if (btn) btn.innerHTML = '▶ Play';
+            }
+        }
+
+        // Gracefully handle local MP4 availability without unhandled promise rejections
+        function setupVideoReels() {
+            const reels = [
+                { videoId: 'reel-video-1', fallbackId: 'fallback-reel-1', btnId: 'btn-reel-1' },
+                { videoId: 'reel-video-2', fallbackId: 'fallback-reel-2', btnId: 'btn-reel-2' }
+            ];
+
+            reels.forEach(({ videoId, fallbackId, btnId }) => {
+                const vid = document.getElementById(videoId);
+                const fallback = document.getElementById(fallbackId);
+                const btn = document.getElementById(btnId);
+                if (!vid) return;
+
+                const showFallback = () => {
+                    if (fallback) fallback.classList.remove('hidden');
+                    if (btn) btn.classList.add('hidden');
+                };
+
+                const sources = vid.querySelectorAll('source');
+                let failedSources = 0;
+                sources.forEach(srcEl => {
+                    srcEl.addEventListener('error', () => {
+                        failedSources++;
+                        if (failedSources >= sources.length) {
+                            showFallback();
+                        }
+                    });
+                });
+
+                vid.addEventListener('error', showFallback);
+
+                const playPromise = vid.play();
+                if (playPromise !== undefined) {
+                    playPromise.catch(() => {
+                        showFallback();
+                    });
+                }
+            });
+        }
+
+        // Lightbox Controls
+        function openLightbox(src, title, caption, emoji = '✨') {
+            const modal = document.getElementById('lightbox-modal');
+            const img = document.getElementById('lightbox-img');
+            const fallback = document.getElementById('lightbox-fallback');
+            const emojiEl = document.getElementById('lightbox-emoji');
+            if (!modal || !img) return;
+
+            img.style.display = 'block';
+            if (fallback) fallback.classList.add('hidden');
+            if (emojiEl) emojiEl.textContent = emoji;
+
+            img.src = src;
+            document.getElementById('lightbox-title').textContent = title;
+            document.getElementById('lightbox-caption').textContent = caption;
+            modal.classList.remove('hidden');
+        }
+
+        function closeLightbox() {
+            const modal = document.getElementById('lightbox-modal');
+            if (modal) modal.classList.add('hidden');
+        }
+
+        // Gold & Champagne Confetti Burst
+        function launchChampagneConfetti() {
+            if (typeof confetti !== 'function') return;
+            confetti({
+                particleCount: 75,
+                spread: 70,
+                origin: { y: 0.65 },
+                colors: ['#D4AF37', '#F5E1A4', '#FAF8F5', '#C81D77']
+            });
+        }
+
+        // Interactive Cheers Counter
+        let cheers = 20;
+        function incrementCheers() {
+            cheers++;
+            const countEl = document.getElementById('cheers-count');
+            if (countEl) countEl.textContent = cheers;
+            launchChampagneConfetti();
+        }
+
+        // Initialize Gallery & Video Fallbacks on Load
+        window.addEventListener('DOMContentLoaded', () => {
+            renderGallery('all');
+            setupVideoReels();
+            setTimeout(launchChampagneConfetti, 500);
+        });
+    </script>
+</body>
+</html>
